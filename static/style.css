@@ -1,0 +1,19 @@
+/* style.css - small customizations */
+body {
+  background-color: #f7fafc;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+
+
+footer {
+  font-size: 0.9rem;
+  text-align: center;
+}
+footer strong {
+  color: #011201; /* Gold highlight for your name */
+}
+

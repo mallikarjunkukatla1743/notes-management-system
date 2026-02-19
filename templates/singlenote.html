@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}View Note{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <h3 class="mb-2">{{ note.title }}</h3>
+
+          {% if note.created_at %}
+          <p class="text-muted small">
+            Created on: {{ note.created_at }}
+          </p>
+          {% endif %}
+
+          <hr>
+
+          <p style="white-space: pre-line;">
+            {{ note.content }}
+          </p>
+
+          <!-- Image -->
+          {% if note.image %}
+          <div class="mt-3">
+            <h6>Image</h6>
+            <img 
+              src="{{ url_for('static', filename='uploads/' ~ note.image) }}" 
+              class="img-fluid rounded"
+              style="max-height:400px;">
+          </div>
+          {% endif %}
+
+          <!-- File -->
+          {% if note.file %}
+          <div class="mt-3">
+            <h6>File</h6>
+            <a 
+              href="{{ url_for('static', filename='uploads/' ~ note.file) }}" 
+              class="btn btn-outline-primary btn-sm"
+              download>
+              Download File
+            </a>
+          </div>
+          {% endif %}
+
+          <!-- PDF -->
+          {% if note.pdf %}
+          <div class="mt-3">
+            <h6>PDF</h6>
+            <a 
+              href="{{ url_for('static', filename='uploads/' ~ note.pdf) }}" 
+              class="btn btn-outline-danger btn-sm"
+              target="_blank">
+              View PDF
+            </a>
+          </div>
+          {% endif %}
+
+          <hr>
+
+          <a href="{{ url_for('update_note', note_id=note.id) }}"
+             class="btn btn-warning btn-sm">
+             Edit
+          </a>
+
+          <a href="{{ url_for('view_notes') }}"
+             class="btn btn-secondary btn-sm">
+             Cancel
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

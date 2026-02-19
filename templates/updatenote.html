@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Update Note{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h4 class="mb-3">Edit Note</h4>
+
+        <!-- IMPORTANT: enctype required for file upload -->
+        <form method="POST" enctype="multipart/form-data">
+
+          <!-- Title -->
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input name="title" class="form-control"
+                   value="{{ note.title }}" required>
+          </div>
+
+          <!-- Content -->
+          <div class="mb-3">
+            <label class="form-label">Content</label>
+            <textarea name="content" rows="6"
+                      class="form-control"
+                      required>{{ note.content }}</textarea>
+          </div>
+
+          <!-- Image Upload -->
+          <div class="mb-3">
+            <label class="form-label">Update Image</label>
+            <input type="file" name="image" class="form-control">
+
+            {% if note.image %}
+              <p class="mt-2 small text-muted">
+                Current Image: {{ note.image }}
+              </p>
+            {% endif %}
+          </div>
+
+          <!-- File Upload -->
+          <div class="mb-3">
+            <label class="form-label">Update File</label>
+            <input type="file" name="file" class="form-control">
+
+            {% if note.file %}
+              <p class="mt-2 small text-muted">
+                Current File: {{ note.file }}
+              </p>
+            {% endif %}
+          </div>
+
+          <!-- PDF Upload -->
+          <div class="mb-3">
+            <label class="form-label">Update PDF</label>
+            <input type="file" name="pdf" class="form-control">
+
+            {% if note.pdf %}
+              <p class="mt-2 small text-muted">
+                Current PDF: {{ note.pdf }}
+              </p>
+            {% endif %}
+          </div>
+
+          <button class="btn btn-warning" type="submit">Update</button>
+          <a class="btn btn-secondary ms-2"
+             href="{{ url_for('view_notes') }}">Cancel</a>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
