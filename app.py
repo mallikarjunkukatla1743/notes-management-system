@@ -122,19 +122,25 @@ def add_note():
 
 # ---------------- VIEW ALL NOTES ----------------
 @app.route('/view_notes')
-def view_notes():   # ✅ renamed function
+def view_notes():
     if 'user_id' not in session:
         return redirect(url_for('login'))
+
+    # Get search term from the URL
+    search_query = request.args.get('search', '')
 
     conn = get_db_connection()
     cur = conn.cursor()
 
-    cur.execute(
-        "SELECT * FROM notes WHERE user_id=? ORDER BY id DESC",
-        (session['user_id'],)
-    )
+    if search_query:
+        # Search using SQL LIKE
+        query = "SELECT * FROM notes WHERE user_id=? AND title LIKE ? ORDER BY id DESC"
+        cur.execute(query, (session['user_id'], f"%{search_query}%"))
+    else:
+        # Standard View
+        cur.execute("SELECT * FROM notes WHERE user_id=? ORDER BY id DESC", (session['user_id'],))
+    
     notes = cur.fetchall()
-
     cur.close()
     conn.close()
 
